@@ -125,7 +125,11 @@ try {
 
     error_log($e->getMessage());
 
-    setFlash('error', 'Could not update task. Please check your inputs and try again.');
+    $message = $e instanceof InvalidArgumentException
+        ? $e->getMessage()
+        : 'Could not update task. Please check your inputs and try again.';
+
+    setFlash('error', $message);
 
     header('Location: ../dashboard.php');
     exit;

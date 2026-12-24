@@ -114,7 +114,11 @@ try {
 
     error_log($e->getMessage());
 
-    setFlash('error', "Could not create task. Please check your inputs.");
+    $message = $e instanceof InvalidArgumentException
+        ? $e->getMessage()
+        : "Could not create task. Please check your inputs.";
+
+    setFlash('error', $message);
 
     header('Location: ../index.php');
     exit;

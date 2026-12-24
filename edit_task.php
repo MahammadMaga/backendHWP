@@ -199,6 +199,7 @@ $tags = $pdo->query("SELECT * FROM TAGS")->fetchAll();
                 id="endDate"
                 name="endDate"
                 value="<?= htmlspecialchars($task['endDate'] ?? '') ?>"
+                min="<?= htmlspecialchars($task['startDate']) ?>"
             >
 
             <label for="idPriority">Priority</label>
@@ -320,6 +321,30 @@ $tags = $pdo->query("SELECT * FROM TAGS")->fetchAll();
     <footer>
         <p>&copy; 2026 Mahammad Javadzade. All rights reserved.</p>
     </footer>
+
+    <script>
+        const startDateInput = document.getElementById('startDate');
+        const deadlineInput = document.getElementById('endDate');
+
+        function synchronizeDeadlineMinimum() {
+            if (!startDateInput.value) {
+                deadlineInput.removeAttribute('min');
+                return;
+            }
+
+            deadlineInput.min = startDateInput.value;
+
+            if (deadlineInput.value && deadlineInput.value < startDateInput.value) {
+                deadlineInput.setCustomValidity('Deadline cannot be earlier than the start date.');
+            } else {
+                deadlineInput.setCustomValidity('');
+            }
+        }
+
+        startDateInput.addEventListener('change', synchronizeDeadlineMinimum);
+        deadlineInput.addEventListener('change', synchronizeDeadlineMinimum);
+        synchronizeDeadlineMinimum();
+    </script>
 
 </body>
 

@@ -90,6 +90,10 @@ class Task {
             throw new InvalidArgumentException("Invalid End date.");
         }
 
+        if ($endDate < $this->startDate) {
+            throw new InvalidArgumentException("Deadline cannot be earlier than the start date.");
+        }
+
         $this->endDate = $endDate;
     }
 
