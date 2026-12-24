@@ -34,9 +34,7 @@ HWP/
 ├── actions/          # Create, update, status, and delete handlers
 ├── classes/          # Task and lookup entity classes
 ├── config/           # PDO database configuration
-├── css/              # Stylesheets
 ├── includes/         # Shared session and CSRF helpers
-├── js/               # JavaScript assets
 ├── sql/              # Exported database schema and data
 ├── tests/            # Database and class tests
 ├── .htaccess         # Basic web-server protection
